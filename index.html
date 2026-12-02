@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CONNECT FOOD — Classic Travel</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-container" id="bgContainer"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="app-shell">
+        
+        <!-- TOP HEADER -->
+        <header class="top-header wood-panel">
+            <div class="user-pill">
+                <div class="level-badge" id="userLevelBadge">LVL 1</div>
+                <div class="user-info">
+                    <span class="info-label">DARAJACHA</span>
+                    <strong id="userTierText">Extreme Beginner</strong>
+                </div>
+            </div>
+            <div class="stats-group">
+                <div class="stat-pill">
+                    <span class="icon">🏆</span>
+                    <div>
+                        <small>REKORD</small>
+                        <strong id="highScoreDisplay">0</strong>
+                    </div>
+                </div>
+                <div class="stat-pill coin-pill">
+                    <span class="icon">🪙</span>
+                    <div>
+                        <small>COINS</small>
+                        <strong id="coinBalanceDisplay">200</strong>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. HOME SCREEN -->
+        <main id="homeScreen" class="screen active">
+            <div class="hero-card wood-panel">
+                <div class="logo-box">
+                    <div class="logo-tiles">
+                        <span>🍔</span><span>🍕</span><span>🍣</span><span>🍩</span>
+                    </div>
+                    <h1>CONNECT <span>FOOD</span></h1>
+                    <p class="subtitle">60-Tiles Hardcore Edition</p>
+                </div>
+
+                <div class="home-actions">
+                    <button id="playBtn" class="wood-btn btn-primary btn-xl">
+                        <span>▶</span> O‘YINNI BOSHLASH
+                    </button>
+                    <button id="levelsBtn" class="wood-btn btn-secondary btn-lg">
+                        <span>🗺️</span> 100 LEVEL KAMPANIYA
+                    </button>
+
+                    <div class="action-grid-3">
+                        <button id="dailyBtn" class="wood-btn btn-wood-sm">
+                            <span class="emoji">🎁</span>
+                            <span>DAILY</span>
+                            <span id="dailyDot" class="notif-dot hidden"></span>
+                        </button>
+                        <button id="shopBtn" class="wood-btn btn-wood-sm">
+                            <span class="emoji">🛍️</span>
+                            <span>SHOP</span>
+                        </button>
+                        <button id="bgMenuBtn" class="wood-btn btn-wood-sm">
+                            <span class="emoji">🌄</span>
+                            <span>MANZARA</span>
+                        </button>
+                    </div>
+
+                    <div class="action-grid-2">
+                        <button id="settingsBtn" class="wood-btn btn-wood-sm">
+                            <span class="emoji">⚙️</span> SOZLAMALAR
+                        </button>
+                        <button id="boardStyleBtn" class="wood-btn btn-wood-sm">
+                            <span class="emoji">🪵</span> TAXTA DIZAYNI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 2. LEVELS SCREEN -->
+        <section id="levelsScreen" class="screen">
+            <div class="screen-header wood-panel">
+                <button class="wood-btn icon-btn back-home">←</button>
+                <div>
+                    <h2>100 LEVEL KAMPANIYA</h2>
+                    <p id="levelsProgressText">Ochilgan: 1 / 100</p>
+                </div>
+                <div class="placeholder"></div>
+            </div>
+
+            <div class="levels-wrapper wood-panel">
+                <div id="levelsGrid" class="levels-grid"></div>
+            </div>
+        </section>
+
+        <!-- 3. GAMEPLAY SCREEN -->
+        <section id="gameScreen" class="screen">
+            <div class="game-top-bar wood-panel">
+                <button id="gameBackBtn" class="wood-btn sm-btn">← ORQAGA</button>
+                <div class="game-status-center">
+                    <span id="gameLevelBadge" class="mode-badge">LEVEL 1</span>
+                    <div class="timer-bar-wrapper">
+                        <div id="timerBarFill" class="timer-bar-fill"></div>
+                    </div>
+                    <span id="gameTimerDisplay" class="timer-text">15:00</span>
+                </div>
+                <button id="gameSoundBtn" class="wood-btn sm-btn">🔊</button>
+            </div>
+
+            <div class="board-container wood-panel" id="boardContainer">
+                <svg id="lineCanvas" class="line-canvas"></svg>
+                <div id="puzzleBoard" class="puzzle-board"></div>
+
+                <!-- Pause Overlay -->
+                <div id="pauseOverlay" class="overlay hidden">
+                    <div class="wood-card">
+                        <h3>⏸ O‘YIN TO‘XTATILDI</h3>
+                        <p>Hordiq chiqaring yoki davom eting</p>
+                        <button id="resumeBtn" class="wood-btn btn-primary btn-lg">▶ DAVOM ETISH</button>
+                        <button id="pauseRestart" class="wood-btn btn-secondary">🔄 QAYTA BOSHLASH</button>
+                        <button id="pauseHome" class="wood-btn btn-wood-sm">🏠 BOSH SAHIFA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-bottom-tools wood-panel">
+                <button id="restartBtn" class="wood-btn tool-btn">
+                    <span>🔄</span>
+                    <span>Restart</span>
+                </button>
+                <button id="pauseBtn" class="wood-btn tool-btn">
+                    <span>⏸️</span>
+                    <span>Pause</span>
+                </button>
+                <button id="shuffleBtn" class="wood-btn tool-btn">
+                    <span>🔀</span>
+                    <span>Shuffle <small>(-20🪙)</small></span>
+                </button>
+                <button id="hintBtn" class="wood-btn tool-btn hint">
+                    <span>💡</span>
+                    <span>Hint <small>(-10🪙)</small></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. SHOP SCREEN -->
+        <section id="shopScreen" class="screen">
+            <div class="screen-header wood-panel">
+                <button class="wood-btn icon-btn back-home">←</button>
+                <h2>FOOD SHOP & GARAGE</h2>
+                <div class="placeholder"></div>
+            </div>
+            <div class="shop-wrapper wood-panel">
+                <div id="shopList" class="shop-list"></div>
+            </div>
+        </section>
+
+        <!-- Modals -->
+        <div id="bgModal" class="modal-backdrop hidden">
+            <div class="wood-card modal-card">
+                <div class="modal-header">
+                    <h3>🌄 SAYOHAT MANZARALARI</h3>
+                    <button class="wood-btn icon-btn close-modal" data-modal="bgModal">✕</button>
+                </div>
+                <div id="bgGrid" class="bg-grid"></div>
+            </div>
+        </div>
+
+        <div id="boardStyleModal" class="modal-backdrop hidden">
+            <div class="wood-card modal-card">
+                <div class="modal-header">
+                    <h3>🪵 TAXTA DIZAYNI</h3>
+                    <button class="wood-btn icon-btn close-modal" data-modal="boardStyleModal">✕</button>
+                </div>
+                <div id="boardStyleGrid" class="bg-grid"></div>
+            </div>
+        </div>
+
+        <div id="dailyModal" class="modal-backdrop hidden">
+            <div class="wood-card modal-card">
+                <div class="modal-header">
+                    <h3>🎁 KUNDALIK MUKOFOT</h3>
+                    <button class="wood-btn icon-btn close-modal" data-modal="dailyModal">✕</button>
+                </div>
+                <div id="dailyGrid" class="daily-grid"></div>
+                <button id="claimDailyBtn" class="wood-btn btn-primary btn-lg full-width">MUKOFOTNI OLISH</button>
+            </div>
+        </div>
+
+        <div id="settingsModal" class="modal-backdrop hidden">
+            <div class="wood-card modal-card">
+                <div class="modal-header">
+                    <h3>⚙️ SOZLAMALAR</h3>
+                    <button class="wood-btn icon-btn close-modal" data-modal="settingsModal">✕</button>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-row">
+                        <span>🔊 Ovoz effektlari</span>
+                        <label class="switch"><input type="checkbox" id="soundToggle" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="setting-row">
+                        <span>📳 Tebranish</span>
+                        <label class="switch"><input type="checkbox" id="vibrationToggle" checked><span class="slider"></span></label>
+                    </div>
+                </div>
+                <hr class="wood-divider">
+                <button id="resetProgressBtn" class="wood-btn btn-danger full-width">🗑️ PROGRESSNI TOZALASH</button>
+            </div>
+        </div>
+
+        <div id="winModal" class="modal-backdrop hidden">
+            <div class="wood-card modal-card text-center">
+                <h2>LEVEL COMPLETED! 🎉</h2>
+                <div class="stars-row">★★★</div>
+                <div class="win-stats">
+                    <p>🪙 Mukofot: <span id="winCoins">+50 Coins</span></p>
+                </div>
+                <button id="nextLevelBtn" class="wood-btn btn-primary btn-lg full-width">KEYINGI LEVEL ➔</button>
+                <button id="winHomeBtn" class="wood-btn btn-wood-sm full-width">BOSH SAHIFA</button>
+            </div>
+        </div>
+
+        <div id="loseModal" class="modal-backdrop hidden">
+            <div class="wood-card modal-card text-center">
+                <h2>⏰ VAQT TUGADI!</h2>
+                <button id="loseRetryBtn" class="wood-btn btn-primary btn-lg full-width">🔄 QAYTA URINISH</button>
+                <button id="loseHomeBtn" class="wood-btn btn-wood-sm full-width">BOSH SAHIFA</button>
+            </div>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
